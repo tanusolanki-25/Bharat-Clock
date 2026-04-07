@@ -1,9 +1,25 @@
+import { useState, useEffect } from "react";
+import styles from "../App.module.css";
 
 function CurrentTime() {
-  let time = new Date()
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-      <p className="lead">This is the Current time: {time.toLocaleDateString()} - {time.toLocaleTimeString()}</p>
-  )
+    <div className={styles.timeContainer}>
+      <p className={styles.time}>
+        {time.toLocaleDateString()} <br />
+        {time.toLocaleTimeString('en-IN', { hour12: true })}
+      </p>
+    </div>
+  );
 }
 
-export default CurrentTime
+export default CurrentTime;
